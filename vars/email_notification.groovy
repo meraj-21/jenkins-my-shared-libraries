@@ -1,16 +1,7 @@
-def call(){
-      success {
-        emailext (
-            to: 'meraj11ahmed@gmail.com',
-            subject: 'Build Successful',
-            body: 'Good News: Your Build was successful!' 
-        )
-    }
-    failure {
-        emailext (
-            to: 'meraj11ahmed@gmail.com',
-            subject: 'Build Failed',
-            body: 'Bad News: Your Build has failed!'
-        )
-    }
+def send_email_notification(String buildStatus, String bodyMessage) {
+    emailext (
+        to: 'meraj11ahmed@gmail.com',
+        subject: "Build ${buildStatus}",
+        body: "${bodyMessage}"
+    )
 }
